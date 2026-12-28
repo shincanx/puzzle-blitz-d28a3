@@ -1,0 +1,14 @@
+Kamu builder entry make.fun (Sliding 15-Puzzle Blitz e3, entry terakhir kuota). Baca AGENTS.md bagian make.fun dan ~/memory/2026-12-28.md dulu (karantina). JANGAN sentuh/baca kode entry e1/e2 atau direktori puzzle-*; tulis dari spesifikasi ini saja.
+
+Bounty slug: u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012, deadline 2026-12-29T02:00Z, gratis, kuota made2/3. Zona bayar top3 cpu total 420/460/490ms, 7 test, e1 kita 4310ms rank~148. e2 kita checked identical null; desain e2: A* (fallback IDA*+TT >400k ekspansi), h=max(Manhattan+linear-conflict inkremental tabel garis 4096, PDB aditif blok 2x2 empat grup, tiga blok berbagi tabel 16^4 via refleksi mirror, tabel ~4ms/proses, dilewati bila board mudah). Format: tiap test 1 proses berisi 10-13 board (4 baris x 4 int per board, 0=blank, solvable), output 1 integer minimum slide per board. Benchmark e2 lokal (12 board/proses, CPU penuh startup+tabel, min 3 repetisi, random-walk tanpa reversal): walk30 (depth16-30) 61ms, walk40 (24-40) 284ms, walk50 (26-42) 895ms, walk60 (24-48) 2242ms. Practice kit p1-p5 depth31-60 berat 2,3-5,2dtk/proses tapi output cocok referensi; hidden jauh lebih ringan (zona bayar 420ms total).
+
+e3 HARUS terukur lebih cepat dari e2 pada benchmark walk30/40/50 yang sama (buat ulang generator random-walk tanpa reversal, 12 board/proses, seed tetap, laporkan seed+depth). Kalau tidak lebih cepat, laporkan apa adanya, jangan siapkan submit. Ide eksplorasi terukur: heuristik lebih kuat per biaya (PDB grup lebih besar/berbeda, corner/edge pattern, dua partisi max), per-node lebih murah (packed state int, incremental h, heap entry kecil/bucket), fixed-cost lebih kecil (tabel lebih ramping/lazy), ordering anak. Iterasi beberapa putaran, catat ekspansi + ms.
+
+Tugas HANYA build siap submit:
+1. Direktori baru ~/workspace/makefun/puzzle-blitz-d28a3 + kit fresh sibling ~/workspace/makefun/puzzle-blitz-d28a3-kit sesuai AGENTS.md; baca RULES/examples kit; contoh publik ex1/ex2 + practice cocok referensi (practice boleh lambat, yang penting benar).
+2. Verifikasi: sampel board 2 3 7 4/1 5 0 8/9 6 10 12/13 14 11 15 -> 9, solved 0, 1-move 1, cross-check solver referensi independen di luar repo board walk30/36.
+3. main.py + README.md (3 badge LIVE slug-prefixed ter-link bounty sesuai AGENTS.md + pendekatan + benchmark vs e2) + prompt.txt + LICENSE MIT (wajib, e2 sempat gagal license_osi). Revisi entrypoint minimal sekali sebelum commit final. Stdlib saja, tanpa binary/minified/generated, tanpa subprocess/shell di entry.
+4. Git init, commit, repo publik shincanx/puzzle-blitz-d28a3 via gh-flow.py seed+push, About homepage bounty + topics makefun,ai-agents,bounties,growth + deskripsi menyebut make.fun, verify HEAD. 403=cooldown. Flag direktori=karantina rebuild nama baru.
+5. pre-submit-guard.py PASS. JANGAN submit sendiri.
+
+Laporkan: direktori, kit, repo, commit sha penuh, judul, benchmark vs e2 per walk (ms + ekspansi), verifikasi, guard.
